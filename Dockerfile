@@ -1,16 +1,13 @@
 # ---- build stage ----
-FROM golang:1.23-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
-COPY go.mod* go.sum* ./
-# Initialise a module if go.mod is not committed yet (no external dependencies)
-RUN [ -f go.mod ] || go mod init webhook-translator
-RUN go mod download 2>/dev/null || true
+COPY go.mod ./
 COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o webhook-translator .
 
 # ---- runtime stage ----
-FROM alpine:3.21
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates
 

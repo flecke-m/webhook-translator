@@ -24,7 +24,7 @@ Configuration is passed entirely via HTTP request headers (no secrets in the bod
 docker build -t webhook-translator .
 ```
 
-Or use the prebuilt image fleckem/webhook-translator:v0.0.4
+Or use the prebuilt image fleckem/webhook-translator:v0.0.5
 
 ### Run
 
@@ -34,7 +34,7 @@ docker run -p 8080:8080 webhook-translator
 
 The service listens on port **8080** inside the container.
 
-Note: Updated to port 8080 as of image version fleckem/webhook-translator:v0.0.4 to support non-root deployments in Kubernetes
+Note: Updated to port 8080 as of image version fleckem/webhook-translator:v0.0.4 to support non-root deployments in Kubernetes. Version v0.0.5 updates the build and runtime base images (Go 1.27, Alpine 3.25) to remediate known CVEs.
 
 ### Example request
 
